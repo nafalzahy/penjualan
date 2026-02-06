@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risol Mayo - Dashboard Penjualan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .mode-selector {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .mode-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .mode-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .mode-btn.active {
+            background: #764ba2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .input-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+        }
+
+        .input-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .product-input {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            align-items: end;
+            margin-bottom: 10px;
+        }
+
+        .submit-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .dashboard-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .summary-card h3 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .summary-card .value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .branch-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .branch-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .branch-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .branch-card .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .branch-card .stat:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            color: #10b981;
+            padding-top: 12px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .product-input {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .mode-btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥟 RISOL MAYO</h1>
+            <p>Sistem Manajemen Penjualan Multi-Cabang</p>
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="switchMode('karyawan')">👤 Mode Karyawan</button>
+            <button class="mode-btn" onclick="switchMode('owner')">👔 Mode Owner</button>
+        </div>
+
+        <!-- Mode Karyawan -->
+        <div id="karyawan-section" class="content-section active">
+            <div class="input-section">
+                <h2>Input Penjualan</h2>
+                <form id="salesForm">
+                    <div class="form-group">
+                        <label>Pilih Cabang:</label>
+                        <select id="branchSelect" required>
+                            <option value="">-- Pilih Cabang --</option>
+                            <option value="Cabang 1">Cabang 1 - Pusat</option>
+                            <option value="Cabang 2">Cabang 2 - Timur</option>
+                            <option value="Cabang 3">Cabang 3 - Barat</option>
+                            <option value="Cabang 4">Cabang 4 - Utara</option>
+                            <option value="Cabang 5">Cabang 5 - Selatan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nama Karyawan:</label>
+                        <input type="text" id="employeeName" placeholder="Masukkan nama Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Produk Terjual:</label>
+                        
+                        <div class="product-input">
+                            <label>Risol Mayo Original:</label>
+                            <input type="number" id="original" min="0" value="0" required>
+                        </div>
+
+                        <div class="product-input">
+                            <label>Risol Mayo Keju:</label>
+                            <input type="number" id="keju" min="0" value="0" required>
+                        </div>
+
+                        <div class="product-input">
+                            <label>Risol Mayo Pedas:</label>
+                            <input type="number" id="pedas" min="0" value="0" required>
+                        </div>
+
+                        <div class="product-input">
+                            <label>Risol Mayo Kombo:</label>
+                            <input type="number" id="kombo" min="0" value="0" required>
+                        </div>
+
+                        <div class="product-input">
+                            <label>Risol Mayo Premium:</label>
+                            <input type="number" id="premium" min="0" value="0" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">📊 Submit Penjualan</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Mode Owner -->
+        <div id="owner-section" class="content-section">
+            <div class="dashboard-section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">📈 Dashboard Penjualan</h2>
+                
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <h3>Total Penjualan</h3>
+                        <div class="value" id="totalSales">0</div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Produk Terlaris</h3>
+                        <div class="value" id="topProduct" style="font-size: 1.2em;">-</div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Cabang Terbaik</h3>
+                        <div class="value" id="topBranch" style="font-size: 1.2em;">-</div>
+                    </div>
+                </div>
+
+                <div id="branchesContainer" class="branch-cards"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Database penjualan (menggunakan localStorage untuk persistensi)
+        let salesData = JSON.parse(localStorage.getItem('risolMayoSales')) || {
+            'Cabang 1': { original: 0, keju: 0, pedas: 0, kombo: 0, premium: 0 },
+            'Cabang 2': { original: 0, keju: 0, pedas: 0, kombo: 0, premium: 0 },
+            'Cabang 3': { original: 0, keju: 0, pedas: 0, kombo: 0, premium: 0 },
+            'Cabang 4': { original: 0, keju: 0, pedas: 0, kombo: 0, premium: 0 },
+            'Cabang 5': { original: 0, keju: 0, pedas: 0, kombo: 0, premium: 0 }
+        };
+
+        // Switch mode
+        function switchMode(mode) {
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(mode + '-section').classList.add('active');
+            
+            if (mode === 'owner') {
+                updateDashboard();
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('salesForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const branch = document.getElementById('branchSelect').value;
+            const employee = document.getElementById('employeeName').value;
+            const original = parseInt(document.getElementById('original').value);
+            const keju = parseInt(document.getElementById('keju').value);
+            const pedas = parseInt(document.getElementById('pedas').value);
+            const kombo = parseInt(document.getElementById('kombo').value);
+            const premium = parseInt(document.getElementById('premium').value);
+            
+            // Update data
+            salesData[branch].original += original;
+            salesData[branch].keju += keju;
+            salesData[branch].pedas += pedas;
+            salesData[branch].kombo += kombo;
+            salesData[branch].premium += premium;
+            
+            // Simpan ke localStorage
+            localStorage.setItem('risolMayoSales', JSON.stringify(salesData));
+            
+            // Show notification
+            showNotification(`✅ Data penjualan dari ${employee} (${branch}) berhasil disimpan!`);
+            
+            // Reset form
+            document.getElementById('salesForm').reset();
+        });
+
+        // Update dashboard
+        function updateDashboard() {
+            let totalSales = 0;
+            let productTotals = { original: 0, keju: 0, pedas: 0, kombo: 0, premium: 0 };
+            let branchTotals = {};
+            
+            // Calculate totals
+            for (let branch in salesData) {
+                let branchTotal = 0;
+                for (let product in salesData[branch]) {
+                    const qty = salesData[branch][product];
+                    totalSales += qty;
+                    productTotals[product] += qty;
+                    branchTotal += qty;
+                }
+                branchTotals[branch] = branchTotal;
+            }
+            
+            // Update summary cards
+            document.getElementById('totalSales').textContent = totalSales.toLocaleString('id-ID');
+            
+            // Find top product
+            let topProduct = Object.keys(productTotals).reduce((a, b) => 
+                productTotals[a] > productTotals[b] ? a : b
+            );
+            const productNames = {
+                original: 'Original',
+                keju: 'Keju',
+                pedas: 'Pedas',
+                kombo: 'Kombo',
+                premium: 'Premium'
+            };
+            document.getElementById('topProduct').textContent = productNames[topProduct];
+            
+            // Find top branch
+            let topBranch = Object.keys(branchTotals).reduce((a, b) => 
+                branchTotals[a] > branchTotals[b] ? a : b
+            );
+            document.getElementById('topBranch').textContent = topBranch;
+            
+            // Update branch cards
+            const container = document.getElementById('branchesContainer');
+            container.innerHTML = '';
+            
+            for (let branch in salesData) {
+                const data = salesData[branch];
+                const total = branchTotals[branch];
+                
+                const card = document.createElement('div');
+                card.className = 'branch-card';
+                card.innerHTML = `
+                    <h3>${branch}</h3>
+                    <div class="stat"><span>Original:</span><span>${data.original}</span></div>
+                    <div class="stat"><span>Keju:</span><span>${data.keju}</span></div>
+                    <div class="stat"><span>Pedas:</span><span>${data.pedas}</span></div>
+                    <div class="stat"><span>Kombo:</span><span>${data.kombo}</span></div>
+                    <div class="stat"><span>Premium:</span><span>${data.premium}</span></div>
+                    <div class="stat"><span>TOTAL:</span><span>${total}</span></div>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize dashboard on load
+        updateDashboard();
+    </script>
+</body>
+</html>
